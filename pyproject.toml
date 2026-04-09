@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "yolo11-mlx"
+version = "0.1.0"
+description = "Pure Apple MLX inference engine for YOLO11 detection models"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = [
+    "mlx>=0.20",
+    "numpy>=1.24",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+convert = [
+    "torch>=2.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["yolo11_mlx*"]
