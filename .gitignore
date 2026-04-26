@@ -1,4 +1,6 @@
 __pycache__/
+.venv/
+outputs/
 *.pyc
 *.pyo
 *.egg-info/
@@ -6,4 +8,5 @@ dist/
 build/
 *.npz
 *.pt
+*.mp4
 .DS_Store

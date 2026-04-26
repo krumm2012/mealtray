@@ -2,7 +2,7 @@
 """Convert an ultralytics YOLO11 .pt checkpoint to MLX .npz weights.
 
 Usage:
-    python -m yolov8_mlx.convert model.pt --out converted.npz
+    python -m yolo11_mlx.convert model.pt --out converted.npz
 
 Requires: torch (one-time only, not needed at inference).
 """
@@ -90,6 +90,8 @@ def convert(pt_path: str, out_path: str, verbose: bool = True):
         meta["names"] = dict(names) if isinstance(names, dict) else {i: n for i, n in enumerate(names)}
     if hasattr(model, "nc"):
         meta["nc"] = int(model.nc)
+    if "nc" not in meta and meta.get("names"):
+        meta["nc"] = len(meta["names"])
     if hasattr(model, "yaml") and isinstance(model.yaml, dict):
         meta["scale"] = model.yaml.get("scale", "m")
 

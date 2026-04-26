@@ -17,6 +17,12 @@ Built to run [OmniParser](https://huggingface.co/microsoft/OmniParser-v2.0) (Mic
 pip install mlx numpy pillow
 ```
 
+For a local editable install that keeps imports working from any directory:
+
+```bash
+pip install -e .
+```
+
 ### Convert weights (one-time, requires torch)
 
 ```bash
@@ -39,6 +45,17 @@ for x1, y1, x2, y2 in boxes.xyxy.cpu().numpy().tolist():
     conf = float(boxes.conf[0].item())
     print(f"class={cls} conf={conf:.2f} box=({x1:.0f},{y1:.0f},{x2:.0f},{y2:.0f})")
 ```
+
+### Run directly from `yolo11_mlx/`
+
+If you're already inside the package directory, use the bundled script:
+
+```bash
+cd yolo11_mlx
+python run_inference.py ../model.npz ../screenshot.png --conf 0.05 --iou 0.5
+```
+
+This is handy for local smoke tests without switching back to the repo root.
 
 ### Pre-converted OmniParser weights
 
@@ -77,6 +94,9 @@ yolo11_mlx/
   predict.py     # Preprocess -> forward -> NMS -> ultralytics-compatible results
   nms.py         # Greedy non-maximum suppression
   convert.py     # ultralytics .pt -> MLX .npz weight converter
+  benchmark_video.py      # End-to-end video benchmark
+  profile_postprocess.py  # Post-processing profiler
+  render_video.py         # Annotated video renderer
 ```
 
 ## Swapping into an existing ultralytics pipeline

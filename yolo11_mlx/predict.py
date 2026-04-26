@@ -171,7 +171,8 @@ class YOLOv8:
         self.model.load_weights(list(weights.items()))
 
     def predict(self, source, conf: float = 0.25, iou: float = 0.5,
-                verbose: bool = True, **kwargs) -> List[Result]:
+                verbose: bool = True, max_det: int = 300,
+                pre_nms_topk: int = 1000, **kwargs) -> List[Result]:
         """Run inference on an image.
 
         Args:
@@ -216,7 +217,13 @@ class YOLOv8:
         classes_filt = class_ids[mask]
 
         # NMS
-        keep = nms(mx.array(boxes_filt), mx.array(scores_filt), iou)
+        keep = nms(
+            boxes_filt,
+            scores_filt,
+            iou_threshold=iou,
+            max_det=max_det,
+            pre_nms_topk=pre_nms_topk,
+        )
         if not keep:
             return [Result(Boxes(
                 np.zeros((0, 4), dtype=np.float32),
